@@ -1,0 +1,52 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html { @apply bg-paper font-sans text-ink antialiased; }
+  :focus-visible { outline: 2px solid #2a3fd6; outline-offset: 2px; border-radius: 6px; }
+  .on-cobalt :focus-visible { outline-color: #fff; }
+  ::selection { background: #0a1a9c; color: #fff; }
+}
+
+@layer components {
+  /* Keycaps, as on imaginum.in */
+  .key {
+    --edge: #b3bde9;
+    --ring: rgba(10, 26, 156, 0.16);
+    --face: linear-gradient(180deg, #ffffff 0%, #f2f4ff 100%);
+    @apply relative inline-flex h-10 select-none items-center justify-center gap-2 whitespace-nowrap rounded-[10px] px-4 text-[14px] font-medium;
+    background: var(--face);
+    color: #0b1446;
+    box-shadow: 0 0 0 1px var(--ring), 0 3px 0 0 var(--edge), 0 3px 0 1px var(--ring);
+    transition: transform 0.08s ease, box-shadow 0.08s ease;
+  }
+  .key:active { transform: translateY(2px); box-shadow: 0 0 0 1px var(--ring), 0 1px 0 0 var(--edge), 0 1px 0 1px var(--ring); }
+  .key:disabled { @apply cursor-not-allowed opacity-50; }
+  .key-blue { --edge: #040a52; --ring: rgba(3, 8, 69, 0.55); --face: linear-gradient(180deg, #3e58f2 0%, #1a30c9 100%); color: #fff; }
+  .key-sm { @apply h-8 rounded-lg px-3 text-[13px]; }
+
+  .panel { @apply rounded-[18px] bg-white ring-1 ring-cobalt/10; }
+  .eyebrow { @apply font-mono text-[11px] uppercase tracking-[0.14em] text-muted; }
+  .field { @apply block w-full rounded-[10px] border border-line bg-white px-3 py-2.5 text-[14.5px] text-ink placeholder:text-ink/40 focus:border-cobalt focus:outline-none; }
+  select.field {
+    appearance: none;
+    padding-right: 32px;
+    background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' fill='none' stroke='%230b1446' stroke-width='1.5'%3E%3Cpath d='m3 4.5 3 3 3-3'/%3E%3C/svg%3E") no-repeat right 12px center;
+  }
+  .tabs { @apply flex gap-1 overflow-x-auto; scrollbar-width: none; }
+  .dot-grid {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14'%3E%3Ccircle cx='7' cy='7' r='1' fill='%23fff' fill-opacity='.13'/%3E%3C/svg%3E");
+  }
+  .blocked { background: repeating-linear-gradient(135deg, rgba(11, 20, 70, 0.07) 0 5px, transparent 5px 10px); }
+
+  /* Details slide in from the right */
+  dialog.drawer { @apply m-0 ml-auto h-dvh max-h-none w-full max-w-[520px] overflow-y-auto bg-white p-0 text-ink; }
+  dialog.drawer::backdrop { background: rgba(6, 16, 110, 0.35); }
+  dialog.drawer[open] { animation: drawer 0.16s ease-out; }
+  @keyframes drawer { from { transform: translateX(32px); opacity: 0; } }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; }
+}

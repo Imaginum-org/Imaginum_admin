@@ -1,0 +1,11 @@
+node_modules
+dist
+.vercel
+
+# Temporary passwords and anything else that must stay on this PC
+.local
+.env*
+
+*.log
+*.tsbuildinfo
+desktop.ini
